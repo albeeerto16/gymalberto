@@ -3,219 +3,181 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Gym Elite Analytics Pro</title>
+    <title>Gym Elite - Registro Real</title>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        :root {
-            --primary: #00f2ff;
-            --secondary: #7000ff;
-            --bg: #0a0a0c;
-            --card-bg: #16161a;
-            --text: #ffffff;
-            --accent: #ff007a;
-            --target: #ffcc00;
-            --success: #00ff88;
-        }
-
+        :root { --primary: #00f2ff; --bg: #0a0a0c; --card-bg: #16161a; --text: #ffffff; --target: #ffcc00; }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         body { 
-            font-family: 'Segoe UI', Roboto, sans-serif; 
-            background: var(--bg); color: var(--text); 
-            margin: 0; padding: 15px;
-            background: radial-gradient(circle at top right, #1a1a2e, #0a0a0c);
-            min-height: 100vh; padding-bottom: 100px;
+            font-family: -apple-system, sans-serif; background: var(--bg); color: var(--text); 
+            margin: 0; padding: 10px; padding-bottom: 140px;
         }
-
-        header { text-align: center; padding: 10px 0; }
-        h1 { font-size: 1.6rem; margin: 0; background: linear-gradient(to right, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-transform: uppercase; letter-spacing: 2px; }
-
-        /* Selector de Días Estilo App Premium */
-        .dia-selector { display: flex; overflow-x: auto; gap: 12px; padding: 15px 0; scrollbar-width: none; }
-        .dia-selector::-webkit-scrollbar { display: none; }
-        .btn-dia { 
-            background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); 
-            color: #888; padding: 12px 20px; border-radius: 15px; 
-            cursor: pointer; transition: all 0.3s; font-weight: 600; white-space: nowrap;
-        }
-        .btn-dia.active { 
-            background: linear-gradient(135deg, var(--primary), var(--secondary));
-            color: white; border: none; transform: scale(1.05);
-            box-shadow: 0 5px 15px rgba(0, 242, 255, 0.3);
-        }
-
-        /* Tarjetas de Ejercicio */
-        .ejercicio-card { 
-            background: var(--card-bg); padding: 20px; border-radius: 20px; 
-            margin-bottom: 18px; border: 1px solid rgba(255,255,255,0.05);
-            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
-        }
-        .ejercicio-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
-        .info-principal { display: flex; align-items: center; gap: 12px; }
-        .info-principal i { color: var(--primary); font-size: 1.2rem; }
-        .ejercicio-nombre { font-weight: 700; font-size: 1.1rem; }
+        h1 { font-size: 1.2rem; text-align: center; color: var(--primary); text-transform: uppercase; margin: 15px 0; }
         
-        .objetivo-tag { 
-            font-size: 0.75rem; background: rgba(255, 204, 0, 0.1); 
-            color: var(--target); padding: 5px 10px; border-radius: 8px;
-            font-weight: bold; border: 1px solid rgba(255, 204, 0, 0.2);
-        }
+        .dia-selector { display: flex; overflow-x: auto; gap: 8px; padding-bottom: 10px; }
+        .btn-dia { background: #222; border: 1px solid #333; color: #888; padding: 10px 15px; border-radius: 12px; font-weight: bold; flex-shrink: 0; font-size: 12px; }
+        .btn-dia.active { background: var(--primary); color: #000; }
 
-        .inputs-row { display: flex; gap: 15px; margin-top: 10px; }
-        .input-box { flex: 1; }
-        .input-box label { font-size: 0.65rem; color: #666; text-transform: uppercase; display: block; margin-bottom: 5px; }
-        input { 
-            background: #1e1e24; border: 1px solid #333; color: white; 
-            padding: 12px; border-radius: 12px; width: 100%; box-sizing: border-box;
-            text-align: center; font-size: 1.1rem; font-weight: bold;
-        }
-        input:focus { border-color: var(--primary); outline: none; }
+        .ejercicio-card { background: var(--card-bg); padding: 15px; border-radius: 20px; margin-bottom: 15px; border: 1px solid #333; }
+        .ejercicio-header { display: flex; justify-content: space-between; margin-bottom: 10px; font-weight: bold; }
+        .ejercicio-nombre { color: var(--primary); font-size: 1rem; }
+        
+        .serie-row { display: flex; gap: 8px; margin-bottom: 8px; align-items: center; }
+        .num-s { font-size: 10px; color: #555; width: 15px; }
+        input { background: #000; border: 1px solid #333; color: #fff; padding: 10px; border-radius: 8px; width: 100%; text-align: center; font-size: 16px; font-weight: bold; }
+        
+        .btn-add { background: none; border: 1px dashed var(--primary); color: var(--primary); width: 100%; padding: 8px; border-radius: 10px; font-size: 12px; margin: 10px 0; font-weight: bold; }
+        
+        .footer-card { margin-top: 10px; padding-top: 10px; border-top: 1px solid #222; }
+        .ant-label { display: block; font-size: 11px; color: #666; margin-bottom: 5px; }
+        .ant-valores { font-size: 12px; color: var(--target); font-weight: bold; line-height: 1.4; }
+        
+        .btn-graph { float: right; color: #7000ff; font-weight: bold; font-size: 11px; margin-top: 5px; }
 
-        .footer-card { 
-            display: flex; justify-content: space-between; align-items: center;
-            margin-top: 15px; padding-top: 12px; border-top: 1px solid #222; 
-            font-size: 0.8rem; color: #555;
-        }
-        .btn-graph-open { color: var(--secondary); cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 5px; }
-
-        /* Timer y Botón Guardar */
-        #timer-display {
-            position: fixed; bottom: 20px; right: 20px; z-index: 1000;
-            background: var(--card-bg); border: 2px solid var(--primary);
-            width: 60px; height: 60px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            box-shadow: 0 0 20px rgba(0,242,255,0.4); font-weight: bold; color: var(--primary);
-        }
-        .btn-save { 
-            background: linear-gradient(to right, var(--primary), var(--secondary)); 
-            color: white; border: none; width: 100%; padding: 18px; border-radius: 18px; 
-            font-weight: 800; font-size: 1rem; text-transform: uppercase; margin-top: 10px;
-        }
-
-        /* Modal Gráfica */
-        #modal-grafica { 
-            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
-            background: rgba(0,0,0,0.9); z-index: 2000; justify-content: center; align-items: center; padding: 20px;
-        }
-        .modal-content { background: var(--card-bg); width: 100%; max-width: 500px; padding: 25px; border-radius: 25px; border: 1px solid var(--primary); }
+        .btn-save { position: fixed; bottom: 20px; left: 15px; right: 15px; background: var(--primary); color: #000; border: none; padding: 18px; border-radius: 15px; font-weight: bold; font-size: 16px; z-index: 1000; }
+        #timer { position: fixed; bottom: 90px; right: 15px; background: #000; border: 2px solid var(--primary); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; color: var(--primary); font-weight: bold; }
+        
+        #modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); z-index: 2000; align-items: center; justify-content: center; padding: 20px; }
     </style>
 </head>
 <body>
 
-    <header><h1>GYM ANALYTICS ELITE</h1></header>
+    <h1>Elite Tracker Multi-Set</h1>
 
-    <div class="dia-selector" id="selector">
-        <button class="btn-dia active" onclick="cargarDia('LUNES')">PECHO</button>
-        <button class="btn-dia" onclick="cargarDia('MARTES')">ESPALDA</button>
-        <button class="btn-dia" onclick="cargarDia('MIERCOLES')">HOMBROS</button>
-        <button class="btn-dia" onclick="cargarDia('JUEVES')">PIERNA</button>
-        <button class="btn-dia" onclick="cargarDia('VIERNES')">BOMBEO</button>
+    <div class="dia-selector" id="btns">
+        <button class="btn-dia active" onclick="cambiar('LUNES')">PECHO</button>
+        <button class="btn-dia" onclick="cambiar('MARTES')">ESPALDA</button>
+        <button class="btn-dia" onclick="cambiar('MIERCOLES')">HOMBROS</button>
+        <button class="btn-dia" onclick="cambiar('JUEVES')">PIERNA</button>
+        <button class="btn-dia" onclick="cambiar('VIERNES')">BOMBEO</button>
     </div>
 
-    <div id="contenedor-ejercicios"></div>
+    <div id="lista"></div>
 
-    <button class="btn-save" onclick="guardarDatos()"><i class="fas fa-fire"></i> GUARDAR Y ANALIZAR</button>
+    <button class="btn-save" onclick="guardar()">GUARDAR ENTRENAMIENTO</button>
+    <div id="timer" onclick="runT()">90s</div>
 
-    <div id="timer-display" onclick="toggleTimer()">90s</div>
-
-    <div id="modal-grafica" onclick="this.style.display='none'">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <h3 id="titulo-grafica" style="color: var(--primary); margin: 0 0 20px 0; text-align: center;">Evolución de Fuerza</h3>
-            <canvas id="miGrafica"></canvas>
-            <button onclick="document.getElementById('modal-grafica').style.display='none'" style="width:100%; margin-top:20px; padding:12px; border-radius:12px; border:none; background:#333; color:white; font-weight:bold;">CERRAR</button>
+    <div id="modal" onclick="this.style.display='none'">
+        <div style="background:#16161a; width:100%; padding:20px; border-radius:20px; border: 1px solid var(--primary);">
+            <canvas id="chart"></canvas>
         </div>
     </div>
 
-    <script>
-        const rutinas = {
-            'LUNES': { icon: 'fa-dumbbell', ex: [['Press Banca', '4 x 6-8'], ['Press Inclinado', '3 x 10-12'], ['Fondos', '3 x Fallo'], ['Cruces Polea', '3 x 15'], ['Press Francés', '3 x 10'], ['Tríceps Cuerda', '3 x 12']]},
-            'MARTES': { icon: 'fa-child-reaching', ex: [['Dominadas', '4 x 8-10'], ['Remo Barra', '4 x 8'], ['Remo Mancuerna', '3 x 10-12'], ['Pullover', '3 x 15'], ['Curl Barra', '3 x 10'], ['Curl Martillo', '3 x 12']]},
-            'MIERCOLES': { icon: 'fa-bolt', ex: [['Press Militar', '4 x 8-10'], ['Elev. Laterales', '4 x 15'], ['Press Arnold', '3 x 12'], ['Pájaros', '4 x 15'], ['Encogimientos', '3 x 12'], ['Abdominales', '4 x 15']]},
-            'JUEVES': { icon: 'fa-shoe-prints', ex: [['Sentadilla', '4 x 6-8'], ['Prensa', '4 x 12'], ['Peso Muerto R.', '4 x 10-12'], ['Ext. Cuádriceps', '3 x 15'], ['Curl Femoral', '3 x 15'], ['Gemelos', '4 x 15']]},
-            'VIERNES': { icon: 'fa-fire', ex: [['Press Smith', '3 x 12'], ['Remo Máquina', '3 x 12'], ['Pec Deck', '3 x 15'], ['Bíceps Barra', '4 x 12'], ['Tríceps Polea', '4 x 12']]}
-        };
+<script>
+    const rutina = {
+        'LUNES': [['Press Banca','4x6'],['Press Inclinado','3x10'],['Fondos','3xMAX'],['Cruces','3x15'],['P. Francés','3x10'],['Cuerda','3x12']],
+        'MARTES': [['Dominadas','4x8'],['Remo Barra','4x8'],['Remo Manc.','3x12'],['Pullover','3x15'],['Curl Barra','3x10'],['Curl Mart.','3x12']],
+        'MIERCOLES': [['P. Militar','4x8'],['Laterales','4x15'],['P. Arnold','3x12'],['Pájaros','4x15'],['Trapecio','3x12'],['Abdominales','4x15']],
+        'JUEVES': [['Sentadilla','4x6'],['Prensa','4x12'],['P. Muerto R.','4x10'],['Exten.','3x15'],['Curl Fem.','3x15'],['Gemelo','4x15']],
+        'VIERNES': [['P. Smith','3x12'],['Remo Máq.','3x12'],['Pec Deck','3x15'],['Bíceps','4x12'],['Tríceps','4x12']]
+    };
 
-        let diaActual = 'LUNES';
-        let miChart = null;
+    let diaAct = 'LUNES';
+    let chartObj = null;
 
-        function cargarDia(dia) {
-            diaActual = dia;
-            const btns = document.querySelectorAll('.btn-dia');
-            btns.forEach((b, i) => b.classList.toggle('active', Object.keys(rutinas)[i] === dia));
+    function cambiar(dia) {
+        diaAct = dia;
+        const b = document.getElementById('btns').children;
+        const dias = Object.keys(rutina);
+        for(let i=0; i<b.length; i++) b[i].className = (dias[i] === dia ? 'btn-dia active' : 'btn-dia');
+        
+        const m = document.getElementById('lista');
+        m.innerHTML = '';
+        
+        rutina[dia].forEach(([n, o]) => {
+            const id = (dia + n).replace(/\s+/g, '');
+            const h = JSON.parse(localStorage.getItem('h'+id)) || [];
             
-            const contenedor = document.getElementById('contenedor-ejercicios');
-            contenedor.innerHTML = '';
-
-            rutinas[dia].ex.forEach(([nombre, meta]) => {
-                const id = `${dia}-${nombre}`.replace(/\s+/g, '-');
-                const historial = JSON.parse(localStorage.getItem('h-'+id)) || [];
-                const ultimo = historial.length > 0 ? historial[historial.length - 1] : {peso: 0, reps: 0};
-                
-                contenedor.innerHTML += `
-                    <div class="ejercicio-card">
-                        <div class="ejercicio-header">
-                            <div class="info-principal">
-                                <i class="fas ${rutinas[dia].icon}"></i>
-                                <span class="ejercicio-nombre">${nombre}</span>
-                            </div>
-                            <span class="objetivo-tag">${meta}</span>
-                        </div>
-                        <div class="inputs-row">
-                            <div class="input-box"><label>Peso (Kg)</label><input type="number" id="p-${id}" placeholder="--"></div>
-                            <div class="input-box"><label>Reps</label><input type="number" id="r-${id}" placeholder="--"></div>
-                        </div>
-                        <div class="footer-card">
-                            <span>Anterior: <b>${ultimo.peso}kg x ${ultimo.reps}</b></span>
-                            <span class="btn-graph-open" onclick="verGrafica('${id}', '${nombre}')">
-                                <i class="fas fa-chart-line"></i> VER PROGRESO
-                            </span>
+            // Texto del registro anterior (todas las series)
+            let textoAnterior = "Sin datos previos";
+            if (h.length > 0) {
+                const ultSesion = h[h.length-1].series;
+                textoAnterior = ultSesion.map((s, i) => `S${i+1}: ${s.p}kg x ${s.r}`).join(' | ');
+            }
+            
+            m.innerHTML += `
+                <div class="ejercicio-card">
+                    <div class="ejercicio-header"><span class="ejercicio-nombre">${n}</span><span style="color:#666;font-size:10px">${o}</span></div>
+                    <div id="sets-${id}">
+                        <div class="serie-row">
+                            <span class="num-s">1</span>
+                            <input type="number" placeholder="Kg" class="p-${id}" inputmode="decimal">
+                            <input type="number" placeholder="Reps" class="r-${id}" inputmode="numeric">
                         </div>
                     </div>
-                `;
-            });
-        }
+                    <button class="btn-add" onclick="addS('${id}')">+ AÑADIR SERIE</button>
+                    <div class="footer-card">
+                        <span class="ant-label">ANTERIOR:</span>
+                        <span class="ant-valores">${textoAnterior}</span>
+                        <span class="btn-graph" onclick="showG('${id}','${n}')">GRÁFICA ></span>
+                    </div>
+                </div>`;
+        });
+    }
 
-        function guardarDatos() {
-            rutinas[diaActual].ex.forEach(([nombre, meta]) => {
-                const id = `${diaActual}-${nombre}`.replace(/\s+/g, '-');
-                const p = parseFloat(document.getElementById(`p-${id}`).value);
-                const r = parseInt(document.getElementById(`r-${id}`).value);
+    function addS(id) {
+        const cont = document.getElementById('sets-'+id);
+        const n = cont.children.length + 1;
+        const div = document.createElement('div');
+        div.className = 'serie-row';
+        div.innerHTML = `<span class="num-s">${n}</span>
+                        <input type="number" placeholder="Kg" class="p-${id}" inputmode="decimal">
+                        <input type="number" placeholder="Reps" class="r-${id}" inputmode="numeric">`;
+        cont.appendChild(div);
+    }
+
+    function guardar() {
+        rutina[diaAct].forEach(([n, o]) => {
+            const id = (diaAct + n).replace(/\s+/g, '');
+            const pesos = document.getElementsByClassName('p-'+id);
+            const reps = document.getElementsByClassName('r-'+id);
+            
+            let seriesDeHoy = [];
+            let maxRM = 0;
+
+            for (let i = 0; i < pesos.length; i++) {
+                const p = parseFloat(pesos[i].value);
+                const r = parseInt(reps[i].value);
                 if (p > 0 && r > 0) {
+                    seriesDeHoy.push({ p, r });
                     const rm = Math.round(p / (1.0278 - (0.0278 * r)));
-                    let h = JSON.parse(localStorage.getItem('h-'+id)) || [];
-                    h.push({ fecha: new Date().toLocaleDateString('es-ES', {day:'2-digit', month:'2-digit'}), peso: p, reps: r, rm: rm });
-                    if(h.length > 8) h.shift();
-                    localStorage.setItem('h-'+id, JSON.stringify(h));
+                    if (rm > maxRM) maxRM = rm;
                 }
-            });
-            alert('🔥 ¡Datos guardados! Revisa tus gráficas.');
-            cargarDia(diaActual);
-        }
+            }
 
-        function verGrafica(id, nombre) {
-            const h = JSON.parse(localStorage.getItem('h-'+id)) || [];
-            if (h.length < 2) return alert("Guarda al menos 2 sesiones para ver la evolución.");
-            document.getElementById('modal-grafica').style.display = 'flex';
-            document.getElementById('titulo-grafica').innerText = nombre;
-            const ctx = document.getElementById('miGrafica').getContext('2d');
-            if (miChart) miChart.destroy();
-            miChart = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: h.map(d => d.fecha),
-                    datasets: [{ label: '1RM (Fuerza)', data: h.map(d => d.rm), borderColor: '#00f2ff', tension: 0.4, fill: true, backgroundColor: 'rgba(0, 242, 255, 0.1)' }]
-                },
-                options: { plugins: { legend: { display: false } }, scales: { y: { grid: { color: '#222' } }, x: { grid: { display: false } } } }
-            });
-        }
+            if (seriesDeHoy.length > 0) {
+                let h = JSON.parse(localStorage.getItem('h'+id)) || [];
+                h.push({ f: new Date().toLocaleDateString('es',{day:'2-digit',month:'2-digit'}), series: seriesDeHoy, rm: maxRM });
+                if(h.length > 10) h.shift();
+                localStorage.setItem('h'+id, JSON.stringify(h));
+            }
+        });
+        alert('Entrenamiento Guardado ✅');
+        cambiar(diaAct);
+    }
 
-        let timer = null;
-        function toggleTimer() {
-            let s = 90; const d = document.getElementById('timer-display');
-            if(timer) { clearInterval(timer); timer = null; d.innerText = "90s"; return; }
-            timer = setInterval(() => { s--; d.innerText = s + "s"; if(s <= 0) { clearInterval(timer); timer = null; d.innerText = "¡YA!"; } }, 1000);
-        }
+    function showG(id, nom) {
+        const h = JSON.parse(localStorage.getItem('h'+id)) || [];
+        if(h.length < 2) return alert("Faltan datos para la gráfica");
+        document.getElementById('modal').style.display = 'flex';
+        const ctx = document.getElementById('chart').getContext('2d');
+        if(chartObj) chartObj.destroy();
+        chartObj = new Chart(ctx, {
+            type:'line',
+            data:{ labels:h.map(x=>x.f), datasets:[{label:'Fuerza (1RM)', data:h.map(x=>x.rm), borderColor:'#00f2ff', tension:0.4}] },
+            options:{ plugins:{legend:{display:false}} }
+        });
+    }
 
-        window.onload = () => cargarDia('LUNES');
-    </script>
+    let timer;
+    function runT() {
+        let s = 90; const el = document.getElementById('timer');
+        if(timer) { clearInterval(timer); timer = null; el.innerText = "90s"; return; }
+        timer = setInterval(() => { s--; el.innerText = s+"s"; if(s<=0){ clearInterval(timer); timer=null; el.innerText="¡YA!"; } }, 1000);
+    }
+
+    cambiar('LUNES');
+</script>
 </body>
 </html>
